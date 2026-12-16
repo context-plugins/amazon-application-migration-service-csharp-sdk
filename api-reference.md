@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,30 @@ catch (ApiException<ArchiveApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.ArchiveApplicationAsResult(new ArchiveApplicationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Application
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -67,6 +91,8 @@ catch (ApiException<ArchiveApplicationError> ex)
 **OnSuccess**: <code>[Application](src/AmazonApplicationMigrationService/Models/Application.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ArchiveApplicationError](src/AmazonApplicationMigrationService/Errors/ArchiveApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Application, ArchiveApplicationError&gt;&gt; ArchiveApplicationAsResult(ArchiveApplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -115,6 +141,30 @@ catch (ApiException<AssociateSourceServersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.AssociateSourceServersAsResult(new AssociateSourceServersOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -133,6 +183,8 @@ catch (ApiException<AssociateSourceServersError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[AssociateSourceServersError](src/AmazonApplicationMigrationService/Errors/AssociateSourceServersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, AssociateSourceServersError&gt;&gt; AssociateSourceServersAsResult(AssociateSourceServersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -181,6 +233,30 @@ catch (ApiException<CreateApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.CreateApplicationAsResult(new CreateApplicationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Application
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -199,6 +275,8 @@ catch (ApiException<CreateApplicationError> ex)
 **OnSuccess**: <code>[Application](src/AmazonApplicationMigrationService/Models/Application.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[CreateApplicationError](src/AmazonApplicationMigrationService/Errors/CreateApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Application, CreateApplicationError&gt;&gt; CreateApplicationAsResult(CreateApplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -247,6 +325,30 @@ catch (ApiException<DeleteApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.DeleteApplicationAsResult(new DeleteApplicationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -265,6 +367,8 @@ catch (ApiException<DeleteApplicationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[DeleteApplicationError](src/AmazonApplicationMigrationService/Errors/DeleteApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteApplicationError&gt;&gt; DeleteApplicationAsResult(DeleteApplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -313,6 +417,31 @@ catch (ApiException<DisassociateSourceServersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.DisassociateSourceServersAsResult(
+    new DisassociateSourceServersOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -331,6 +460,8 @@ catch (ApiException<DisassociateSourceServersError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[DisassociateSourceServersError](src/AmazonApplicationMigrationService/Errors/DisassociateSourceServersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DisassociateSourceServersError&gt;&gt; DisassociateSourceServersAsResult(DisassociateSourceServersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -379,6 +510,30 @@ catch (ApiException<ListApplicationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.ListApplicationsAsResult(new ListApplicationsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListApplicationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -397,6 +552,8 @@ catch (ApiException<ListApplicationsError> ex)
 **OnSuccess**: <code>[ListApplicationsResponse](src/AmazonApplicationMigrationService/Models/ListApplicationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListApplicationsError](src/AmazonApplicationMigrationService/Errors/ListApplicationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListApplicationsResponse, ListApplicationsError&gt;&gt; ListApplicationsAsResult(ListApplicationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -445,6 +602,30 @@ catch (ApiException<UnarchiveApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.UnarchiveApplicationAsResult(new UnarchiveApplicationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Application
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -463,6 +644,8 @@ catch (ApiException<UnarchiveApplicationError> ex)
 **OnSuccess**: <code>[Application](src/AmazonApplicationMigrationService/Models/Application.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[UnarchiveApplicationError](src/AmazonApplicationMigrationService/Errors/UnarchiveApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Application, UnarchiveApplicationError&gt;&gt; UnarchiveApplicationAsResult(UnarchiveApplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -511,6 +694,30 @@ catch (ApiException<UpdateApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.UpdateApplicationAsResult(new UpdateApplicationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Application
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -529,6 +736,8 @@ catch (ApiException<UpdateApplicationError> ex)
 **OnSuccess**: <code>[Application](src/AmazonApplicationMigrationService/Models/Application.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[UpdateApplicationError](src/AmazonApplicationMigrationService/Errors/UpdateApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Application, UpdateApplicationError&gt;&gt; UpdateApplicationAsResult(UpdateApplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -581,6 +790,30 @@ catch (ApiException<ListExportErrorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Exports.ListExportErrorsAsResult(new ListExportErrorsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListExportErrorsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -599,6 +832,8 @@ catch (ApiException<ListExportErrorsError> ex)
 **OnSuccess**: <code>[ListExportErrorsResponse](src/AmazonApplicationMigrationService/Models/ListExportErrorsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListExportErrorsError](src/AmazonApplicationMigrationService/Errors/ListExportErrorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListExportErrorsResponse, ListExportErrorsError&gt;&gt; ListExportErrorsAsResult(ListExportErrorsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -651,6 +886,30 @@ catch (ApiException<DescribeJobLogItemsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.DescribeJobLogItemsAsResult(new DescribeJobLogItemsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeJobLogItemsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -669,6 +928,8 @@ catch (ApiException<DescribeJobLogItemsError> ex)
 **OnSuccess**: <code>[DescribeJobLogItemsResponse](src/AmazonApplicationMigrationService/Models/DescribeJobLogItemsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[DescribeJobLogItemsError](src/AmazonApplicationMigrationService/Errors/DescribeJobLogItemsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeJobLogItemsResponse, DescribeJobLogItemsError&gt;&gt; DescribeJobLogItemsAsResult(DescribeJobLogItemsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -717,6 +978,30 @@ catch (ApiException<DescribeJobsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.DescribeJobsAsResult(new DescribeJobsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeJobsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -735,6 +1020,8 @@ catch (ApiException<DescribeJobsError> ex)
 **OnSuccess**: <code>[DescribeJobsResponse](src/AmazonApplicationMigrationService/Models/DescribeJobsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[DescribeJobsError](src/AmazonApplicationMigrationService/Errors/DescribeJobsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeJobsResponse, DescribeJobsError&gt;&gt; DescribeJobsAsResult(DescribeJobsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -783,6 +1070,30 @@ catch (ApiException<FinalizeCutoverError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.FinalizeCutoverAsResult(new FinalizeCutoverOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SourceServer
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -801,6 +1112,8 @@ catch (ApiException<FinalizeCutoverError> ex)
 **OnSuccess**: <code>[SourceServer](src/AmazonApplicationMigrationService/Models/SourceServer.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[FinalizeCutoverError](src/AmazonApplicationMigrationService/Errors/FinalizeCutoverError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SourceServer, FinalizeCutoverError&gt;&gt; FinalizeCutoverAsResult(FinalizeCutoverOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -849,6 +1162,30 @@ catch (ApiException<StartCutoverError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.StartCutoverAsResult(new StartCutoverOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartCutoverResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -867,6 +1204,8 @@ catch (ApiException<StartCutoverError> ex)
 **OnSuccess**: <code>[StartCutoverResponse](src/AmazonApplicationMigrationService/Models/StartCutoverResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[StartCutoverError](src/AmazonApplicationMigrationService/Errors/StartCutoverError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartCutoverResponse, StartCutoverError&gt;&gt; StartCutoverAsResult(StartCutoverOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -915,6 +1254,30 @@ catch (ApiException<StartTestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.StartTestAsResult(new StartTestOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartTestResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -933,6 +1296,8 @@ catch (ApiException<StartTestError> ex)
 **OnSuccess**: <code>[StartTestResponse](src/AmazonApplicationMigrationService/Models/StartTestResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[StartTestError](src/AmazonApplicationMigrationService/Errors/StartTestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartTestResponse, StartTestError&gt;&gt; StartTestAsResult(StartTestOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -981,6 +1346,30 @@ catch (ApiException<TerminateTargetInstancesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.TerminateTargetInstancesAsResult(new TerminateTargetInstancesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TerminateTargetInstancesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -999,6 +1388,8 @@ catch (ApiException<TerminateTargetInstancesError> ex)
 **OnSuccess**: <code>[TerminateTargetInstancesResponse](src/AmazonApplicationMigrationService/Models/TerminateTargetInstancesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[TerminateTargetInstancesError](src/AmazonApplicationMigrationService/Errors/TerminateTargetInstancesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TerminateTargetInstancesResponse, TerminateTargetInstancesError&gt;&gt; TerminateTargetInstancesAsResult(TerminateTargetInstancesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1052,6 +1443,31 @@ catch (ApiException<CreateLaunchConfigurationTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Launch.CreateLaunchConfigurationTemplateAsResult(
+    new CreateLaunchConfigurationTemplateOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type LaunchConfigurationTemplate
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1070,6 +1486,8 @@ catch (ApiException<CreateLaunchConfigurationTemplateError> ex)
 **OnSuccess**: <code>[LaunchConfigurationTemplate](src/AmazonApplicationMigrationService/Models/LaunchConfigurationTemplate.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[CreateLaunchConfigurationTemplateError](src/AmazonApplicationMigrationService/Errors/CreateLaunchConfigurationTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;LaunchConfigurationTemplate, CreateLaunchConfigurationTemplateError&gt;&gt; CreateLaunchConfigurationTemplateAsResult(CreateLaunchConfigurationTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1119,6 +1537,31 @@ catch (ApiException<DeleteLaunchConfigurationTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Launch.DeleteLaunchConfigurationTemplateAsResult(
+    new DeleteLaunchConfigurationTemplateOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1137,6 +1580,8 @@ catch (ApiException<DeleteLaunchConfigurationTemplateError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[DeleteLaunchConfigurationTemplateError](src/AmazonApplicationMigrationService/Errors/DeleteLaunchConfigurationTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteLaunchConfigurationTemplateError&gt;&gt; DeleteLaunchConfigurationTemplateAsResult(DeleteLaunchConfigurationTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1186,6 +1631,31 @@ catch (ApiException<DescribeLaunchConfigurationTemplatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Launch.DescribeLaunchConfigurationTemplatesAsResult(
+    new DescribeLaunchConfigurationTemplatesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeLaunchConfigurationTemplatesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1204,6 +1674,8 @@ catch (ApiException<DescribeLaunchConfigurationTemplatesError> ex)
 **OnSuccess**: <code>[DescribeLaunchConfigurationTemplatesResponse](src/AmazonApplicationMigrationService/Models/DescribeLaunchConfigurationTemplatesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[DescribeLaunchConfigurationTemplatesError](src/AmazonApplicationMigrationService/Errors/DescribeLaunchConfigurationTemplatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeLaunchConfigurationTemplatesResponse, DescribeLaunchConfigurationTemplatesError&gt;&gt; DescribeLaunchConfigurationTemplatesAsResult(DescribeLaunchConfigurationTemplatesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1252,6 +1724,30 @@ catch (ApiException<GetLaunchConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Launch.GetLaunchConfigurationAsResult(new GetLaunchConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type LaunchConfiguration
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1270,6 +1766,8 @@ catch (ApiException<GetLaunchConfigurationError> ex)
 **OnSuccess**: <code>[LaunchConfiguration](src/AmazonApplicationMigrationService/Models/LaunchConfiguration.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[GetLaunchConfigurationError](src/AmazonApplicationMigrationService/Errors/GetLaunchConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;LaunchConfiguration, GetLaunchConfigurationError&gt;&gt; GetLaunchConfigurationAsResult(GetLaunchConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1318,6 +1816,30 @@ catch (ApiException<UpdateLaunchConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Launch.UpdateLaunchConfigurationAsResult(new UpdateLaunchConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type LaunchConfiguration
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1336,6 +1858,8 @@ catch (ApiException<UpdateLaunchConfigurationError> ex)
 **OnSuccess**: <code>[LaunchConfiguration](src/AmazonApplicationMigrationService/Models/LaunchConfiguration.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[UpdateLaunchConfigurationError](src/AmazonApplicationMigrationService/Errors/UpdateLaunchConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;LaunchConfiguration, UpdateLaunchConfigurationError&gt;&gt; UpdateLaunchConfigurationAsResult(UpdateLaunchConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1385,6 +1909,31 @@ catch (ApiException<UpdateLaunchConfigurationTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Launch.UpdateLaunchConfigurationTemplateAsResult(
+    new UpdateLaunchConfigurationTemplateOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type LaunchConfigurationTemplate
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1403,6 +1952,8 @@ catch (ApiException<UpdateLaunchConfigurationTemplateError> ex)
 **OnSuccess**: <code>[LaunchConfigurationTemplate](src/AmazonApplicationMigrationService/Models/LaunchConfigurationTemplate.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[UpdateLaunchConfigurationTemplateError](src/AmazonApplicationMigrationService/Errors/UpdateLaunchConfigurationTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;LaunchConfigurationTemplate, UpdateLaunchConfigurationTemplateError&gt;&gt; UpdateLaunchConfigurationTemplateAsResult(UpdateLaunchConfigurationTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1455,6 +2006,30 @@ catch (ApiException<ListSourceServerActionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LifecycleHooks.ListSourceServerActionsAsResult(new ListSourceServerActionsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSourceServerActionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1473,6 +2048,8 @@ catch (ApiException<ListSourceServerActionsError> ex)
 **OnSuccess**: <code>[ListSourceServerActionsResponse](src/AmazonApplicationMigrationService/Models/ListSourceServerActionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListSourceServerActionsError](src/AmazonApplicationMigrationService/Errors/ListSourceServerActionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSourceServerActionsResponse, ListSourceServerActionsError&gt;&gt; ListSourceServerActionsAsResult(ListSourceServerActionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1521,6 +2098,30 @@ catch (ApiException<ListTemplateActionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LifecycleHooks.ListTemplateActionsAsResult(new ListTemplateActionsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTemplateActionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1539,6 +2140,8 @@ catch (ApiException<ListTemplateActionsError> ex)
 **OnSuccess**: <code>[ListTemplateActionsResponse](src/AmazonApplicationMigrationService/Models/ListTemplateActionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListTemplateActionsError](src/AmazonApplicationMigrationService/Errors/ListTemplateActionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTemplateActionsResponse, ListTemplateActionsError&gt;&gt; ListTemplateActionsAsResult(ListTemplateActionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1618,6 +2221,57 @@ catch (ApiException<CreateNetworkMigrationDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.CreateNetworkMigrationDefinitionAsResult(
+    new CreateNetworkMigrationDefinitionRequest
+    {
+        Body = new NetworkMigrationCreateNetworkMigrationDefinitionRequest
+        {
+            Name = "network1",
+            Description = "network 1 description",
+            SourceConfigurations = [
+                new SourceConfiguration
+                {
+                    SourceEnvironment = "NSX",
+                    SourceS3Configuration = new SourceS3Configuration
+                    {
+                        S3Bucket = "source_bucket",
+                        S3BucketOwner = "012345678901",
+                        S3Key = "source_key",
+                    },
+                },
+            ],
+            TargetS3Configuration = new TargetS3Configuration
+            {
+                S3Bucket = "target_bucket",
+                S3BucketOwner = "012345678901",
+            },
+            TargetNetwork = new TargetNetwork { Topology = "ISOLATED_VPC", InboundCidr = "192.168.1.0/24" },
+            TargetDeployment = "SINGLE_ACCOUNT",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type NetworkMigrationDefinition
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1636,6 +2290,8 @@ catch (ApiException<CreateNetworkMigrationDefinitionError> ex)
 **OnSuccess**: <code>[NetworkMigrationDefinition](src/AmazonApplicationMigrationService/Models/NetworkMigrationDefinition.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[CreateNetworkMigrationDefinitionError](src/AmazonApplicationMigrationService/Errors/CreateNetworkMigrationDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;NetworkMigrationDefinition, CreateNetworkMigrationDefinitionError&gt;&gt; CreateNetworkMigrationDefinitionAsResult(CreateNetworkMigrationDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1691,6 +2347,37 @@ catch (ApiException<DeleteNetworkMigrationDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.DeleteNetworkMigrationDefinitionAsResult(
+    new DeleteNetworkMigrationDefinitionRequest
+    {
+        Body = new NetworkMigrationDeleteNetworkMigrationDefinitionRequest
+        {
+            NetworkMigrationDefinitionId = "nmd-01234567891234567",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAccessDeniedException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AccessDeniedException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1709,6 +2396,8 @@ catch (ApiException<DeleteNetworkMigrationDefinitionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[DeleteNetworkMigrationDefinitionError](src/AmazonApplicationMigrationService/Errors/DeleteNetworkMigrationDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteNetworkMigrationDefinitionError&gt;&gt; DeleteNetworkMigrationDefinitionAsResult(DeleteNetworkMigrationDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1763,6 +2452,37 @@ catch (ApiException<GetNetworkMigrationDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.GetNetworkMigrationDefinitionAsResult(
+    new GetNetworkMigrationDefinitionRequest
+    {
+        Body = new NetworkMigrationGetNetworkMigrationDefinitionRequest
+        {
+            NetworkMigrationDefinitionId = "nmd-01234567891234567",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type NetworkMigrationDefinition
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAccessDeniedException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AccessDeniedException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1781,6 +2501,8 @@ catch (ApiException<GetNetworkMigrationDefinitionError> ex)
 **OnSuccess**: <code>[NetworkMigrationDefinition](src/AmazonApplicationMigrationService/Models/NetworkMigrationDefinition.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[GetNetworkMigrationDefinitionError](src/AmazonApplicationMigrationService/Errors/GetNetworkMigrationDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;NetworkMigrationDefinition, GetNetworkMigrationDefinitionError&gt;&gt; GetNetworkMigrationDefinitionAsResult(GetNetworkMigrationDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1839,6 +2561,40 @@ catch (ApiException<GetNetworkMigrationMapperSegmentConstructError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.GetNetworkMigrationMapperSegmentConstructAsResult(
+    new GetNetworkMigrationMapperSegmentConstructRequest
+    {
+        Body = new NetworkMigrationGetNetworkMigrationMapperSegmentConstructRequest
+        {
+            NetworkMigrationDefinitionId = "nmd-01234567891234567",
+            NetworkMigrationExecutionId = "01234567-abcd-abcd-abcd-0123456789ab",
+            SegmentId = "12345678-abcd-abcd-efab-0123456789ab",
+            ConstructId = "abc45678-abcd-abcd-efab-012345678abc",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetNetworkMigrationMapperSegmentConstructResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1857,6 +2613,8 @@ catch (ApiException<GetNetworkMigrationMapperSegmentConstructError> ex)
 **OnSuccess**: <code>[GetNetworkMigrationMapperSegmentConstructResponse](src/AmazonApplicationMigrationService/Models/GetNetworkMigrationMapperSegmentConstructResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[GetNetworkMigrationMapperSegmentConstructError](src/AmazonApplicationMigrationService/Errors/GetNetworkMigrationMapperSegmentConstructError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetNetworkMigrationMapperSegmentConstructResponse, GetNetworkMigrationMapperSegmentConstructError&gt;&gt; GetNetworkMigrationMapperSegmentConstructAsResult(GetNetworkMigrationMapperSegmentConstructRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1912,6 +2670,37 @@ catch (ApiException<ListImportFileEnrichmentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.ListImportFileEnrichmentsAsResult(new ListImportFileEnrichmentsRequest
+{
+    Body = new NetworkMigrationListImportFileEnrichmentsRequest
+    {
+        Filters = new ListImportFileEnrichmentsFilters { JobIDs = ["01234567-abcd-abcd-efab-0123456789ab"] },
+        MaxResults = 10,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListImportFileEnrichmentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1930,6 +2719,8 @@ catch (ApiException<ListImportFileEnrichmentsError> ex)
 **OnSuccess**: <code>[ListImportFileEnrichmentsResponse](src/AmazonApplicationMigrationService/Models/ListImportFileEnrichmentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListImportFileEnrichmentsError](src/AmazonApplicationMigrationService/Errors/ListImportFileEnrichmentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListImportFileEnrichmentsResponse, ListImportFileEnrichmentsError&gt;&gt; ListImportFileEnrichmentsAsResult(ListImportFileEnrichmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1985,6 +2776,37 @@ catch (ApiException<ListNetworkMigrationAnalysesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.ListNetworkMigrationAnalysesAsResult(new ListNetworkMigrationAnalysesRequest
+{
+    Body = new NetworkMigrationListNetworkMigrationAnalysesRequest
+    {
+        NetworkMigrationExecutionId = "01234567-abcd-abcd-abcd-0123456789ab",
+        NetworkMigrationDefinitionId = "nmd-01234567891234567",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListNetworkMigrationAnalysesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2003,6 +2825,8 @@ catch (ApiException<ListNetworkMigrationAnalysesError> ex)
 **OnSuccess**: <code>[ListNetworkMigrationAnalysesResponse](src/AmazonApplicationMigrationService/Models/ListNetworkMigrationAnalysesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListNetworkMigrationAnalysesError](src/AmazonApplicationMigrationService/Errors/ListNetworkMigrationAnalysesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListNetworkMigrationAnalysesResponse, ListNetworkMigrationAnalysesError&gt;&gt; ListNetworkMigrationAnalysesAsResult(ListNetworkMigrationAnalysesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2059,6 +2883,38 @@ catch (ApiException<ListNetworkMigrationAnalysisResultsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.ListNetworkMigrationAnalysisResultsAsResult(
+    new ListNetworkMigrationAnalysisResultsRequest
+    {
+        Body = new NetworkMigrationListNetworkMigrationAnalysisResultsRequest
+        {
+            NetworkMigrationExecutionId = "01234567-abcd-abcd-abcd-0123456789ab",
+            NetworkMigrationDefinitionId = "nmd-01234567891234567",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListNetworkMigrationAnalysisResultsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2077,6 +2933,8 @@ catch (ApiException<ListNetworkMigrationAnalysisResultsError> ex)
 **OnSuccess**: <code>[ListNetworkMigrationAnalysisResultsResponse](src/AmazonApplicationMigrationService/Models/ListNetworkMigrationAnalysisResultsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListNetworkMigrationAnalysisResultsError](src/AmazonApplicationMigrationService/Errors/ListNetworkMigrationAnalysisResultsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListNetworkMigrationAnalysisResultsResponse, ListNetworkMigrationAnalysisResultsError&gt;&gt; ListNetworkMigrationAnalysisResultsAsResult(ListNetworkMigrationAnalysisResultsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2133,6 +2991,38 @@ catch (ApiException<ListNetworkMigrationCodeGenerationSegmentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.ListNetworkMigrationCodeGenerationSegmentsAsResult(
+    new ListNetworkMigrationCodeGenerationSegmentsRequest
+    {
+        Body = new NetworkMigrationListNetworkMigrationCodeGenerationSegmentsRequest
+        {
+            NetworkMigrationExecutionId = "01234567-abcd-abcd-abcd-0123456789ab",
+            NetworkMigrationDefinitionId = "nmd-01234567891234567",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListNetworkMigrationCodeGenerationSegmentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2151,6 +3041,8 @@ catch (ApiException<ListNetworkMigrationCodeGenerationSegmentsError> ex)
 **OnSuccess**: <code>[ListNetworkMigrationCodeGenerationSegmentsResponse](src/AmazonApplicationMigrationService/Models/ListNetworkMigrationCodeGenerationSegmentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListNetworkMigrationCodeGenerationSegmentsError](src/AmazonApplicationMigrationService/Errors/ListNetworkMigrationCodeGenerationSegmentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListNetworkMigrationCodeGenerationSegmentsResponse, ListNetworkMigrationCodeGenerationSegmentsError&gt;&gt; ListNetworkMigrationCodeGenerationSegmentsAsResult(ListNetworkMigrationCodeGenerationSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2207,6 +3099,38 @@ catch (ApiException<ListNetworkMigrationCodeGenerationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.ListNetworkMigrationCodeGenerationsAsResult(
+    new ListNetworkMigrationCodeGenerationsRequest
+    {
+        Body = new NetworkMigrationListNetworkMigrationCodeGenerationsRequest
+        {
+            NetworkMigrationExecutionId = "01234567-abcd-abcd-abcd-0123456789ab",
+            NetworkMigrationDefinitionId = "nmd-01234567891234567",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListNetworkMigrationCodeGenerationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2225,6 +3149,8 @@ catch (ApiException<ListNetworkMigrationCodeGenerationsError> ex)
 **OnSuccess**: <code>[ListNetworkMigrationCodeGenerationsResponse](src/AmazonApplicationMigrationService/Models/ListNetworkMigrationCodeGenerationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListNetworkMigrationCodeGenerationsError](src/AmazonApplicationMigrationService/Errors/ListNetworkMigrationCodeGenerationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListNetworkMigrationCodeGenerationsResponse, ListNetworkMigrationCodeGenerationsError&gt;&gt; ListNetworkMigrationCodeGenerationsAsResult(ListNetworkMigrationCodeGenerationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2283,6 +3209,40 @@ catch (ApiException<ListNetworkMigrationDefinitionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.ListNetworkMigrationDefinitionsAsResult(
+    new ListNetworkMigrationDefinitionsRequest
+    {
+        Body = new NetworkMigrationListNetworkMigrationDefinitionsRequest
+        {
+            Filters = new ListNetworkMigrationDefinitionsRequestFilters
+            {
+                NetworkMigrationDefinitionIDs = ["nmd-01234567891234567"],
+            },
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListNetworkMigrationDefinitionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAccessDeniedException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AccessDeniedException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2301,6 +3261,8 @@ catch (ApiException<ListNetworkMigrationDefinitionsError> ex)
 **OnSuccess**: <code>[ListNetworkMigrationDefinitionsResponse](src/AmazonApplicationMigrationService/Models/ListNetworkMigrationDefinitionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListNetworkMigrationDefinitionsError](src/AmazonApplicationMigrationService/Errors/ListNetworkMigrationDefinitionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListNetworkMigrationDefinitionsResponse, ListNetworkMigrationDefinitionsError&gt;&gt; ListNetworkMigrationDefinitionsAsResult(ListNetworkMigrationDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2357,6 +3319,38 @@ catch (ApiException<ListNetworkMigrationDeployedStacksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.ListNetworkMigrationDeployedStacksAsResult(
+    new ListNetworkMigrationDeployedStacksRequest
+    {
+        Body = new NetworkMigrationListNetworkMigrationDeployedStacksRequest
+        {
+            NetworkMigrationExecutionId = "01234567-abcd-abcd-abcd-0123456789ab",
+            NetworkMigrationDefinitionId = "nmd-01234567891234567",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListNetworkMigrationDeployedStacksResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2375,6 +3369,8 @@ catch (ApiException<ListNetworkMigrationDeployedStacksError> ex)
 **OnSuccess**: <code>[ListNetworkMigrationDeployedStacksResponse](src/AmazonApplicationMigrationService/Models/ListNetworkMigrationDeployedStacksResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListNetworkMigrationDeployedStacksError](src/AmazonApplicationMigrationService/Errors/ListNetworkMigrationDeployedStacksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListNetworkMigrationDeployedStacksResponse, ListNetworkMigrationDeployedStacksError&gt;&gt; ListNetworkMigrationDeployedStacksAsResult(ListNetworkMigrationDeployedStacksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2431,6 +3427,38 @@ catch (ApiException<ListNetworkMigrationDeploymentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.ListNetworkMigrationDeploymentsAsResult(
+    new ListNetworkMigrationDeploymentsRequest
+    {
+        Body = new NetworkMigrationListNetworkMigrationDeploymentsRequest
+        {
+            NetworkMigrationExecutionId = "01234567-abcd-abcd-abcd-0123456789ab",
+            NetworkMigrationDefinitionId = "nmd-01234567891234567",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListNetworkMigrationDeployerJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2449,6 +3477,8 @@ catch (ApiException<ListNetworkMigrationDeploymentsError> ex)
 **OnSuccess**: <code>[ListNetworkMigrationDeployerJobResponse](src/AmazonApplicationMigrationService/Models/ListNetworkMigrationDeployerJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListNetworkMigrationDeploymentsError](src/AmazonApplicationMigrationService/Errors/ListNetworkMigrationDeploymentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListNetworkMigrationDeployerJobResponse, ListNetworkMigrationDeploymentsError&gt;&gt; ListNetworkMigrationDeploymentsAsResult(ListNetworkMigrationDeploymentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2504,6 +3534,37 @@ catch (ApiException<ListNetworkMigrationExecutionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.ListNetworkMigrationExecutionsAsResult(
+    new ListNetworkMigrationExecutionsRequest
+    {
+        Body = new NetworkMigrationListNetworkMigrationExecutionsRequest
+        {
+            NetworkMigrationDefinitionId = "nmd-01234567891234567",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListNetworkMigrationExecutionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAccessDeniedException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AccessDeniedException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2522,6 +3583,8 @@ catch (ApiException<ListNetworkMigrationExecutionsError> ex)
 **OnSuccess**: <code>[ListNetworkMigrationExecutionsResponse](src/AmazonApplicationMigrationService/Models/ListNetworkMigrationExecutionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListNetworkMigrationExecutionsError](src/AmazonApplicationMigrationService/Errors/ListNetworkMigrationExecutionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListNetworkMigrationExecutionsResponse, ListNetworkMigrationExecutionsError&gt;&gt; ListNetworkMigrationExecutionsAsResult(ListNetworkMigrationExecutionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2579,6 +3642,39 @@ catch (ApiException<ListNetworkMigrationMapperSegmentConstructsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.ListNetworkMigrationMapperSegmentConstructsAsResult(
+    new ListNetworkMigrationMapperSegmentConstructsRequest
+    {
+        Body = new NetworkMigrationListNetworkMigrationMapperSegmentConstructsRequest
+        {
+            NetworkMigrationExecutionId = "01234567-abcd-abcd-abcd-0123456789ab",
+            NetworkMigrationDefinitionId = "nmd-01234567891234567",
+            SegmentId = "12345678-abcd-abcd-efab-0123456789ab",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListNetworkMigrationMapperSegmentConstructsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2597,6 +3693,8 @@ catch (ApiException<ListNetworkMigrationMapperSegmentConstructsError> ex)
 **OnSuccess**: <code>[ListNetworkMigrationMapperSegmentConstructsResponse](src/AmazonApplicationMigrationService/Models/ListNetworkMigrationMapperSegmentConstructsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListNetworkMigrationMapperSegmentConstructsError](src/AmazonApplicationMigrationService/Errors/ListNetworkMigrationMapperSegmentConstructsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListNetworkMigrationMapperSegmentConstructsResponse, ListNetworkMigrationMapperSegmentConstructsError&gt;&gt; ListNetworkMigrationMapperSegmentConstructsAsResult(ListNetworkMigrationMapperSegmentConstructsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2653,6 +3751,38 @@ catch (ApiException<ListNetworkMigrationMapperSegmentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.ListNetworkMigrationMapperSegmentsAsResult(
+    new ListNetworkMigrationMapperSegmentsRequest
+    {
+        Body = new NetworkMigrationListNetworkMigrationMapperSegmentsRequest
+        {
+            NetworkMigrationExecutionId = "01234567-abcd-abcd-abcd-0123456789ab",
+            NetworkMigrationDefinitionId = "nmd-01234567891234567",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListNetworkMigrationMapperSegmentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2671,6 +3801,8 @@ catch (ApiException<ListNetworkMigrationMapperSegmentsError> ex)
 **OnSuccess**: <code>[ListNetworkMigrationMapperSegmentsResponse](src/AmazonApplicationMigrationService/Models/ListNetworkMigrationMapperSegmentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListNetworkMigrationMapperSegmentsError](src/AmazonApplicationMigrationService/Errors/ListNetworkMigrationMapperSegmentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListNetworkMigrationMapperSegmentsResponse, ListNetworkMigrationMapperSegmentsError&gt;&gt; ListNetworkMigrationMapperSegmentsAsResult(ListNetworkMigrationMapperSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2727,6 +3859,38 @@ catch (ApiException<ListNetworkMigrationMappingUpdatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.ListNetworkMigrationMappingUpdatesAsResult(
+    new ListNetworkMigrationMappingUpdatesRequest
+    {
+        Body = new NetworkMigrationListNetworkMigrationMappingUpdatesRequest
+        {
+            NetworkMigrationExecutionId = "01234567-abcd-abcd-abcd-0123456789ab",
+            NetworkMigrationDefinitionId = "nmd-01234567891234567",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListNetworkMigrationMappingUpdatesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2745,6 +3909,8 @@ catch (ApiException<ListNetworkMigrationMappingUpdatesError> ex)
 **OnSuccess**: <code>[ListNetworkMigrationMappingUpdatesResponse](src/AmazonApplicationMigrationService/Models/ListNetworkMigrationMappingUpdatesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListNetworkMigrationMappingUpdatesError](src/AmazonApplicationMigrationService/Errors/ListNetworkMigrationMappingUpdatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListNetworkMigrationMappingUpdatesResponse, ListNetworkMigrationMappingUpdatesError&gt;&gt; ListNetworkMigrationMappingUpdatesAsResult(ListNetworkMigrationMappingUpdatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2800,6 +3966,37 @@ catch (ApiException<ListNetworkMigrationMappingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.ListNetworkMigrationMappingsAsResult(new ListNetworkMigrationMappingsRequest
+{
+    Body = new NetworkMigrationListNetworkMigrationMappingsRequest
+    {
+        NetworkMigrationExecutionId = "01234567-abcd-abcd-abcd-0123456789ab",
+        NetworkMigrationDefinitionId = "nmd-01234567891234567",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListNetworkMigrationMappingsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2818,6 +4015,8 @@ catch (ApiException<ListNetworkMigrationMappingsError> ex)
 **OnSuccess**: <code>[ListNetworkMigrationMappingsResponse](src/AmazonApplicationMigrationService/Models/ListNetworkMigrationMappingsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListNetworkMigrationMappingsError](src/AmazonApplicationMigrationService/Errors/ListNetworkMigrationMappingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListNetworkMigrationMappingsResponse, ListNetworkMigrationMappingsError&gt;&gt; ListNetworkMigrationMappingsAsResult(ListNetworkMigrationMappingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2884,6 +4083,48 @@ catch (ApiException<StartImportFileEnrichmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.StartImportFileEnrichmentAsResult(new StartImportFileEnrichmentRequest
+{
+    Body = new NetworkMigrationStartImportFileEnrichmentRequest
+    {
+        S3BucketSource = new EnrichmentSourceS3Configuration
+        {
+            S3Bucket = "my-source-bucket",
+            S3BucketOwner = "123456789012",
+            S3Key = "imports/source-file.csv",
+        },
+        S3BucketTarget = new EnrichmentTargetS3Configuration
+        {
+            S3Bucket = "my-target-bucket",
+            S3BucketOwner = "123456789012",
+            S3Key = "enriched/output.csv",
+        },
+        IpAssignmentStrategy = "STATIC",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartImportFileEnrichmentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2902,6 +4143,8 @@ catch (ApiException<StartImportFileEnrichmentError> ex)
 **OnSuccess**: <code>[StartImportFileEnrichmentResponse](src/AmazonApplicationMigrationService/Models/StartImportFileEnrichmentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[StartImportFileEnrichmentError](src/AmazonApplicationMigrationService/Errors/StartImportFileEnrichmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartImportFileEnrichmentResponse, StartImportFileEnrichmentError&gt;&gt; StartImportFileEnrichmentAsResult(StartImportFileEnrichmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2957,6 +4200,38 @@ catch (ApiException<StartNetworkMigrationAnalysisError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.StartNetworkMigrationAnalysisAsResult(
+    new StartNetworkMigrationAnalysisRequest
+    {
+        Body = new NetworkMigrationStartNetworkMigrationAnalysisRequest
+        {
+            NetworkMigrationExecutionId = "01234567-abcd-abcd-abcd-0123456789ab",
+            NetworkMigrationDefinitionId = "nmd-01234567891234567",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartNetworkMigrationAnalysisResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2975,6 +4250,8 @@ catch (ApiException<StartNetworkMigrationAnalysisError> ex)
 **OnSuccess**: <code>[StartNetworkMigrationAnalysisResponse](src/AmazonApplicationMigrationService/Models/StartNetworkMigrationAnalysisResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[StartNetworkMigrationAnalysisError](src/AmazonApplicationMigrationService/Errors/StartNetworkMigrationAnalysisError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartNetworkMigrationAnalysisResponse, StartNetworkMigrationAnalysisError&gt;&gt; StartNetworkMigrationAnalysisAsResult(StartNetworkMigrationAnalysisRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3031,6 +4308,38 @@ catch (ApiException<StartNetworkMigrationCodeGenerationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.StartNetworkMigrationCodeGenerationAsResult(
+    new StartNetworkMigrationCodeGenerationRequest
+    {
+        Body = new NetworkMigrationStartNetworkMigrationCodeGenerationRequest
+        {
+            NetworkMigrationExecutionId = "01234567-abcd-abcd-abcd-0123456789ab",
+            NetworkMigrationDefinitionId = "nmd-01234567891234567",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartNetworkMigrationCodeGenerationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3049,6 +4358,8 @@ catch (ApiException<StartNetworkMigrationCodeGenerationError> ex)
 **OnSuccess**: <code>[StartNetworkMigrationCodeGenerationResponse](src/AmazonApplicationMigrationService/Models/StartNetworkMigrationCodeGenerationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[StartNetworkMigrationCodeGenerationError](src/AmazonApplicationMigrationService/Errors/StartNetworkMigrationCodeGenerationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartNetworkMigrationCodeGenerationResponse, StartNetworkMigrationCodeGenerationError&gt;&gt; StartNetworkMigrationCodeGenerationAsResult(StartNetworkMigrationCodeGenerationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3105,6 +4416,38 @@ catch (ApiException<StartNetworkMigrationDeploymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.StartNetworkMigrationDeploymentAsResult(
+    new StartNetworkMigrationDeploymentRequest
+    {
+        Body = new NetworkMigrationStartNetworkMigrationDeploymentRequest
+        {
+            NetworkMigrationExecutionId = "01234567-abcd-abcd-abcd-0123456789ab",
+            NetworkMigrationDefinitionId = "nmd-01234567891234567",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartNetworkMigrationDeployerJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3123,6 +4466,8 @@ catch (ApiException<StartNetworkMigrationDeploymentError> ex)
 **OnSuccess**: <code>[StartNetworkMigrationDeployerJobResponse](src/AmazonApplicationMigrationService/Models/StartNetworkMigrationDeployerJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[StartNetworkMigrationDeploymentError](src/AmazonApplicationMigrationService/Errors/StartNetworkMigrationDeploymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartNetworkMigrationDeployerJobResponse, StartNetworkMigrationDeploymentError&gt;&gt; StartNetworkMigrationDeploymentAsResult(StartNetworkMigrationDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3178,6 +4523,37 @@ catch (ApiException<StartNetworkMigrationMappingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.StartNetworkMigrationMappingAsResult(new StartNetworkMigrationMappingRequest
+{
+    Body = new NetworkMigrationStartNetworkMigrationMappingRequest
+    {
+        NetworkMigrationExecutionId = "01234567-abcd-abcd-abcd-0123456789ab",
+        NetworkMigrationDefinitionId = "nmd-01234567891234567",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartNetworkMigrationMappingResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3196,6 +4572,8 @@ catch (ApiException<StartNetworkMigrationMappingError> ex)
 **OnSuccess**: <code>[StartNetworkMigrationMappingResponse](src/AmazonApplicationMigrationService/Models/StartNetworkMigrationMappingResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[StartNetworkMigrationMappingError](src/AmazonApplicationMigrationService/Errors/StartNetworkMigrationMappingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartNetworkMigrationMappingResponse, StartNetworkMigrationMappingError&gt;&gt; StartNetworkMigrationMappingAsResult(StartNetworkMigrationMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3275,6 +4653,61 @@ catch (ApiException<StartNetworkMigrationMappingUpdateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.StartNetworkMigrationMappingUpdateAsResult(
+    new StartNetworkMigrationMappingUpdateRequest
+    {
+        Body = new NetworkMigrationStartNetworkMigrationMappingUpdateRequest
+        {
+            NetworkMigrationExecutionId = "01234567-abcd-abcd-abcd-0123456789ab",
+            NetworkMigrationDefinitionId = "nmd-01234567891234567",
+            Constructs = [
+                new StartNetworkMigrationMappingUpdateConstruct
+                {
+                    SegmentId = "12345678-abcd-abcd-efab-0123456789ab",
+                    ConstructId = "abc45678-abcd-abcd-efab-012345678abc",
+                    ConstructType = "AWS::EC2::VPC",
+                    Operation = new OperationUnion
+                    {
+                        Update = new UpdateOperation
+                        {
+                            Properties = new Dictionary<string, string> { ["CidrBlock"] = "10.31.0.0/22" },
+                        },
+                    },
+                },
+            ],
+            Segments = [
+                new StartNetworkMigrationMappingUpdateSegment
+                {
+                    SegmentId = "12345678-abcd-abcd-efab-0123456789ab",
+                    TargetAccount = "234567890123",
+                    ScopeTags = new Dictionary<string, string> { ["key1"] = "val1", ["key2"] = "val2" },
+                },
+            ],
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartNetworkMigrationMappingUpdateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3293,6 +4726,8 @@ catch (ApiException<StartNetworkMigrationMappingUpdateError> ex)
 **OnSuccess**: <code>[StartNetworkMigrationMappingUpdateResponse](src/AmazonApplicationMigrationService/Models/StartNetworkMigrationMappingUpdateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[StartNetworkMigrationMappingUpdateError](src/AmazonApplicationMigrationService/Errors/StartNetworkMigrationMappingUpdateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartNetworkMigrationMappingUpdateResponse, StartNetworkMigrationMappingUpdateError&gt;&gt; StartNetworkMigrationMappingUpdateAsResult(StartNetworkMigrationMappingUpdateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3368,6 +4803,57 @@ catch (ApiException<UpdateNetworkMigrationDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.UpdateNetworkMigrationDefinitionAsResult(
+    new UpdateNetworkMigrationDefinitionRequest
+    {
+        Body = new NetworkMigrationUpdateNetworkMigrationDefinitionRequest
+        {
+            NetworkMigrationDefinitionId = "nmd-01234567891234567",
+            Name = "network1",
+            Description = "network 1 description",
+            SourceConfigurations = [
+                new SourceConfiguration
+                {
+                    SourceEnvironment = "NSX",
+                    SourceS3Configuration = new SourceS3Configuration
+                    {
+                        S3Bucket = "source_bucket",
+                        S3BucketOwner = "012345678901",
+                        S3Key = "source_key",
+                    },
+                },
+            ],
+            TargetS3Configuration = new TargetS3ConfigurationUpdate
+            {
+                S3Bucket = "target_bucket",
+                S3BucketOwner = "012345678901",
+            },
+            TargetNetwork = new TargetNetworkUpdate { Topology = "ISOLATED_VPC", InboundCidr = "192.168.1.0/24" },
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type NetworkMigrationDefinition
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3386,6 +4872,8 @@ catch (ApiException<UpdateNetworkMigrationDefinitionError> ex)
 **OnSuccess**: <code>[NetworkMigrationDefinition](src/AmazonApplicationMigrationService/Models/NetworkMigrationDefinition.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[UpdateNetworkMigrationDefinitionError](src/AmazonApplicationMigrationService/Errors/UpdateNetworkMigrationDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;NetworkMigrationDefinition, UpdateNetworkMigrationDefinitionError&gt;&gt; UpdateNetworkMigrationDefinitionAsResult(UpdateNetworkMigrationDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3443,6 +4931,39 @@ catch (ApiException<UpdateNetworkMigrationMapperSegmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NetworkMigration.UpdateNetworkMigrationMapperSegmentAsResult(
+    new UpdateNetworkMigrationMapperSegmentRequest
+    {
+        Body = new NetworkMigrationUpdateNetworkMigrationMapperSegmentRequest
+        {
+            NetworkMigrationDefinitionId = "nmd-01234567891234567",
+            NetworkMigrationExecutionId = "01234567-abcd-abcd-abcd-0123456789ab",
+            SegmentId = "12345678-abcd-abcd-efab-0123456789ab",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type NetworkMigrationMapperSegment
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3461,6 +4982,8 @@ catch (ApiException<UpdateNetworkMigrationMapperSegmentError> ex)
 **OnSuccess**: <code>[NetworkMigrationMapperSegment](src/AmazonApplicationMigrationService/Models/NetworkMigrationMapperSegment.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[UpdateNetworkMigrationMapperSegmentError](src/AmazonApplicationMigrationService/Errors/UpdateNetworkMigrationMapperSegmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;NetworkMigrationMapperSegment, UpdateNetworkMigrationMapperSegmentError&gt;&gt; UpdateNetworkMigrationMapperSegmentAsResult(UpdateNetworkMigrationMapperSegmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3513,6 +5036,30 @@ catch (ApiException<ArchiveWaveError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ArchiveWaveAsResult(new ArchiveWaveOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Wave
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3531,6 +5078,8 @@ catch (ApiException<ArchiveWaveError> ex)
 **OnSuccess**: <code>[Wave](src/AmazonApplicationMigrationService/Models/Wave.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ArchiveWaveError](src/AmazonApplicationMigrationService/Errors/ArchiveWaveError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Wave, ArchiveWaveError&gt;&gt; ArchiveWaveAsResult(ArchiveWaveOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3579,6 +5128,31 @@ catch (ApiException<ChangeServerLifeCycleStateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ChangeServerLifeCycleStateAsResult(
+    new ChangeServerLifeCycleStateOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SourceServer
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3597,6 +5171,8 @@ catch (ApiException<ChangeServerLifeCycleStateError> ex)
 **OnSuccess**: <code>[SourceServer](src/AmazonApplicationMigrationService/Models/SourceServer.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ChangeServerLifeCycleStateError](src/AmazonApplicationMigrationService/Errors/ChangeServerLifeCycleStateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SourceServer, ChangeServerLifeCycleStateError&gt;&gt; ChangeServerLifeCycleStateAsResult(ChangeServerLifeCycleStateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3645,6 +5221,30 @@ catch (ApiException<CreateConnectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateConnectorAsResult(new CreateConnectorOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Connector
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3663,6 +5263,8 @@ catch (ApiException<CreateConnectorError> ex)
 **OnSuccess**: <code>[Connector](src/AmazonApplicationMigrationService/Models/Connector.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[CreateConnectorError](src/AmazonApplicationMigrationService/Errors/CreateConnectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Connector, CreateConnectorError&gt;&gt; CreateConnectorAsResult(CreateConnectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3711,6 +5313,30 @@ catch (ApiException<DeleteConnectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteConnectorAsResult(new DeleteConnectorOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3729,6 +5355,8 @@ catch (ApiException<DeleteConnectorError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[DeleteConnectorError](src/AmazonApplicationMigrationService/Errors/DeleteConnectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteConnectorError&gt;&gt; DeleteConnectorAsResult(DeleteConnectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3777,6 +5405,30 @@ catch (ApiException<DeleteJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteJobAsResult(new DeleteJobOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3795,6 +5447,8 @@ catch (ApiException<DeleteJobError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[DeleteJobError](src/AmazonApplicationMigrationService/Errors/DeleteJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteJobError&gt;&gt; DeleteJobAsResult(DeleteJobOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3843,6 +5497,30 @@ catch (ApiException<DeleteVcenterClientError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteVcenterClientAsResult(new DeleteVcenterClientOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3861,6 +5539,8 @@ catch (ApiException<DeleteVcenterClientError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[DeleteVcenterClientError](src/AmazonApplicationMigrationService/Errors/DeleteVcenterClientError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteVcenterClientError&gt;&gt; DeleteVcenterClientAsResult(DeleteVcenterClientOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3909,6 +5589,30 @@ catch (ApiException<DisassociateApplicationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisassociateApplicationsAsResult(new DisassociateApplicationsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3927,6 +5631,8 @@ catch (ApiException<DisassociateApplicationsError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[DisassociateApplicationsError](src/AmazonApplicationMigrationService/Errors/DisassociateApplicationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DisassociateApplicationsError&gt;&gt; DisassociateApplicationsAsResult(DisassociateApplicationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3975,6 +5681,30 @@ catch (ApiException<ListConnectorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListConnectorsAsResult(new ListConnectorsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListConnectorsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3993,6 +5723,8 @@ catch (ApiException<ListConnectorsError> ex)
 **OnSuccess**: <code>[ListConnectorsResponse](src/AmazonApplicationMigrationService/Models/ListConnectorsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListConnectorsError](src/AmazonApplicationMigrationService/Errors/ListConnectorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListConnectorsResponse, ListConnectorsError&gt;&gt; ListConnectorsAsResult(ListConnectorsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4041,6 +5773,30 @@ catch (ApiException<ListExportsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListExportsAsResult(new ListExportsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListExportsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4059,6 +5815,8 @@ catch (ApiException<ListExportsError> ex)
 **OnSuccess**: <code>[ListExportsResponse](src/AmazonApplicationMigrationService/Models/ListExportsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListExportsError](src/AmazonApplicationMigrationService/Errors/ListExportsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListExportsResponse, ListExportsError&gt;&gt; ListExportsAsResult(ListExportsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4107,6 +5865,30 @@ catch (ApiException<ListImportErrorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListImportErrorsAsResult(new ListImportErrorsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListImportErrorsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4125,6 +5907,8 @@ catch (ApiException<ListImportErrorsError> ex)
 **OnSuccess**: <code>[ListImportErrorsResponse](src/AmazonApplicationMigrationService/Models/ListImportErrorsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListImportErrorsError](src/AmazonApplicationMigrationService/Errors/ListImportErrorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListImportErrorsResponse, ListImportErrorsError&gt;&gt; ListImportErrorsAsResult(ListImportErrorsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4173,6 +5957,30 @@ catch (ApiException<ListImportsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListImportsAsResult(new ListImportsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListImportsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4191,6 +5999,8 @@ catch (ApiException<ListImportsError> ex)
 **OnSuccess**: <code>[ListImportsResponse](src/AmazonApplicationMigrationService/Models/ListImportsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListImportsError](src/AmazonApplicationMigrationService/Errors/ListImportsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListImportsResponse, ListImportsError&gt;&gt; ListImportsAsResult(ListImportsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4239,6 +6049,30 @@ catch (ApiException<ListManagedAccountsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListManagedAccountsAsResult(new ListManagedAccountsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListManagedAccountsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4257,6 +6091,8 @@ catch (ApiException<ListManagedAccountsError> ex)
 **OnSuccess**: <code>[ListManagedAccountsResponse](src/AmazonApplicationMigrationService/Models/ListManagedAccountsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListManagedAccountsError](src/AmazonApplicationMigrationService/Errors/ListManagedAccountsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListManagedAccountsResponse, ListManagedAccountsError&gt;&gt; ListManagedAccountsAsResult(ListManagedAccountsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4305,6 +6141,30 @@ catch (ApiException<PauseReplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PauseReplicationAsResult(new PauseReplicationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SourceServer
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4323,6 +6183,8 @@ catch (ApiException<PauseReplicationError> ex)
 **OnSuccess**: <code>[SourceServer](src/AmazonApplicationMigrationService/Models/SourceServer.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[PauseReplicationError](src/AmazonApplicationMigrationService/Errors/PauseReplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SourceServer, PauseReplicationError&gt;&gt; PauseReplicationAsResult(PauseReplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4371,6 +6233,30 @@ catch (ApiException<PutSourceServerActionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutSourceServerActionAsResult(new PutSourceServerActionOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SourceServerActionDocument
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4389,6 +6275,8 @@ catch (ApiException<PutSourceServerActionError> ex)
 **OnSuccess**: <code>[SourceServerActionDocument](src/AmazonApplicationMigrationService/Models/SourceServerActionDocument.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[PutSourceServerActionError](src/AmazonApplicationMigrationService/Errors/PutSourceServerActionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SourceServerActionDocument, PutSourceServerActionError&gt;&gt; PutSourceServerActionAsResult(PutSourceServerActionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4437,6 +6325,30 @@ catch (ApiException<PutTemplateActionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutTemplateActionAsResult(new PutTemplateActionOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TemplateActionDocument
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4455,6 +6367,8 @@ catch (ApiException<PutTemplateActionError> ex)
 **OnSuccess**: <code>[TemplateActionDocument](src/AmazonApplicationMigrationService/Models/TemplateActionDocument.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[PutTemplateActionError](src/AmazonApplicationMigrationService/Errors/PutTemplateActionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TemplateActionDocument, PutTemplateActionError&gt;&gt; PutTemplateActionAsResult(PutTemplateActionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4503,6 +6417,30 @@ catch (ApiException<RemoveSourceServerActionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RemoveSourceServerActionAsResult(new RemoveSourceServerActionOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4521,6 +6459,8 @@ catch (ApiException<RemoveSourceServerActionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[RemoveSourceServerActionError](src/AmazonApplicationMigrationService/Errors/RemoveSourceServerActionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, RemoveSourceServerActionError&gt;&gt; RemoveSourceServerActionAsResult(RemoveSourceServerActionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4569,6 +6509,30 @@ catch (ApiException<RemoveTemplateActionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RemoveTemplateActionAsResult(new RemoveTemplateActionOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4587,6 +6551,8 @@ catch (ApiException<RemoveTemplateActionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[RemoveTemplateActionError](src/AmazonApplicationMigrationService/Errors/RemoveTemplateActionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, RemoveTemplateActionError&gt;&gt; RemoveTemplateActionAsResult(RemoveTemplateActionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4635,6 +6601,30 @@ catch (ApiException<ResumeReplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ResumeReplicationAsResult(new ResumeReplicationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SourceServer
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4653,6 +6643,8 @@ catch (ApiException<ResumeReplicationError> ex)
 **OnSuccess**: <code>[SourceServer](src/AmazonApplicationMigrationService/Models/SourceServer.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ResumeReplicationError](src/AmazonApplicationMigrationService/Errors/ResumeReplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SourceServer, ResumeReplicationError&gt;&gt; ResumeReplicationAsResult(ResumeReplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4701,6 +6693,30 @@ catch (ApiException<StartExportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartExportAsResult(new StartExportOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartExportResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4719,6 +6735,8 @@ catch (ApiException<StartExportError> ex)
 **OnSuccess**: <code>[StartExportResponse](src/AmazonApplicationMigrationService/Models/StartExportResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[StartExportError](src/AmazonApplicationMigrationService/Errors/StartExportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartExportResponse, StartExportError&gt;&gt; StartExportAsResult(StartExportOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4767,6 +6785,30 @@ catch (ApiException<StartImportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartImportAsResult(new StartImportOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartImportResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4785,6 +6827,8 @@ catch (ApiException<StartImportError> ex)
 **OnSuccess**: <code>[StartImportResponse](src/AmazonApplicationMigrationService/Models/StartImportResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[StartImportError](src/AmazonApplicationMigrationService/Errors/StartImportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartImportResponse, StartImportError&gt;&gt; StartImportAsResult(StartImportOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4833,6 +6877,30 @@ catch (ApiException<StartReplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartReplicationAsResult(new StartReplicationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SourceServer
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4851,6 +6919,8 @@ catch (ApiException<StartReplicationError> ex)
 **OnSuccess**: <code>[SourceServer](src/AmazonApplicationMigrationService/Models/SourceServer.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[StartReplicationError](src/AmazonApplicationMigrationService/Errors/StartReplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SourceServer, StartReplicationError&gt;&gt; StartReplicationAsResult(StartReplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4899,6 +6969,30 @@ catch (ApiException<StopReplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StopReplicationAsResult(new StopReplicationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SourceServer
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4917,6 +7011,8 @@ catch (ApiException<StopReplicationError> ex)
 **OnSuccess**: <code>[SourceServer](src/AmazonApplicationMigrationService/Models/SourceServer.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[StopReplicationError](src/AmazonApplicationMigrationService/Errors/StopReplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SourceServer, StopReplicationError&gt;&gt; StopReplicationAsResult(StopReplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4965,6 +7061,30 @@ catch (ApiException<UnarchiveWaveError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UnarchiveWaveAsResult(new UnarchiveWaveOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Wave
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4983,6 +7103,8 @@ catch (ApiException<UnarchiveWaveError> ex)
 **OnSuccess**: <code>[Wave](src/AmazonApplicationMigrationService/Models/Wave.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[UnarchiveWaveError](src/AmazonApplicationMigrationService/Errors/UnarchiveWaveError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Wave, UnarchiveWaveError&gt;&gt; UnarchiveWaveAsResult(UnarchiveWaveOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5031,6 +7153,30 @@ catch (ApiException<UpdateConnectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateConnectorAsResult(new UpdateConnectorOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Connector
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5049,6 +7195,8 @@ catch (ApiException<UpdateConnectorError> ex)
 **OnSuccess**: <code>[Connector](src/AmazonApplicationMigrationService/Models/Connector.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[UpdateConnectorError](src/AmazonApplicationMigrationService/Errors/UpdateConnectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Connector, UpdateConnectorError&gt;&gt; UpdateConnectorAsResult(UpdateConnectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5097,6 +7245,30 @@ catch (ApiException<UpdateSourceServerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateSourceServerAsResult(new UpdateSourceServerOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SourceServer
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5115,6 +7287,8 @@ catch (ApiException<UpdateSourceServerError> ex)
 **OnSuccess**: <code>[SourceServer](src/AmazonApplicationMigrationService/Models/SourceServer.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[UpdateSourceServerError](src/AmazonApplicationMigrationService/Errors/UpdateSourceServerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SourceServer, UpdateSourceServerError&gt;&gt; UpdateSourceServerAsResult(UpdateSourceServerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5164,6 +7338,31 @@ catch (ApiException<UpdateSourceServerReplicationTypeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateSourceServerReplicationTypeAsResult(
+    new UpdateSourceServerReplicationTypeOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SourceServer
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5182,6 +7381,8 @@ catch (ApiException<UpdateSourceServerReplicationTypeError> ex)
 **OnSuccess**: <code>[SourceServer](src/AmazonApplicationMigrationService/Models/SourceServer.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[UpdateSourceServerReplicationTypeError](src/AmazonApplicationMigrationService/Errors/UpdateSourceServerReplicationTypeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SourceServer, UpdateSourceServerReplicationTypeError&gt;&gt; UpdateSourceServerReplicationTypeAsResult(UpdateSourceServerReplicationTypeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5235,6 +7436,31 @@ catch (ApiException<CreateReplicationConfigurationTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Replication.CreateReplicationConfigurationTemplateAsResult(
+    new CreateReplicationConfigurationTemplateOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReplicationConfigurationTemplate
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5253,6 +7479,8 @@ catch (ApiException<CreateReplicationConfigurationTemplateError> ex)
 **OnSuccess**: <code>[ReplicationConfigurationTemplate](src/AmazonApplicationMigrationService/Models/ReplicationConfigurationTemplate.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[CreateReplicationConfigurationTemplateError](src/AmazonApplicationMigrationService/Errors/CreateReplicationConfigurationTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReplicationConfigurationTemplate, CreateReplicationConfigurationTemplateError&gt;&gt; CreateReplicationConfigurationTemplateAsResult(CreateReplicationConfigurationTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5302,6 +7530,31 @@ catch (ApiException<DeleteReplicationConfigurationTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Replication.DeleteReplicationConfigurationTemplateAsResult(
+    new DeleteReplicationConfigurationTemplateOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5320,6 +7573,8 @@ catch (ApiException<DeleteReplicationConfigurationTemplateError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[DeleteReplicationConfigurationTemplateError](src/AmazonApplicationMigrationService/Errors/DeleteReplicationConfigurationTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteReplicationConfigurationTemplateError&gt;&gt; DeleteReplicationConfigurationTemplateAsResult(DeleteReplicationConfigurationTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5369,6 +7624,31 @@ catch (ApiException<DescribeReplicationConfigurationTemplatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Replication.DescribeReplicationConfigurationTemplatesAsResult(
+    new DescribeReplicationConfigurationTemplatesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeReplicationConfigurationTemplatesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5387,6 +7667,8 @@ catch (ApiException<DescribeReplicationConfigurationTemplatesError> ex)
 **OnSuccess**: <code>[DescribeReplicationConfigurationTemplatesResponse](src/AmazonApplicationMigrationService/Models/DescribeReplicationConfigurationTemplatesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[DescribeReplicationConfigurationTemplatesError](src/AmazonApplicationMigrationService/Errors/DescribeReplicationConfigurationTemplatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeReplicationConfigurationTemplatesResponse, DescribeReplicationConfigurationTemplatesError&gt;&gt; DescribeReplicationConfigurationTemplatesAsResult(DescribeReplicationConfigurationTemplatesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5436,6 +7718,31 @@ catch (ApiException<GetReplicationConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Replication.GetReplicationConfigurationAsResult(
+    new GetReplicationConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReplicationConfiguration
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5454,6 +7761,8 @@ catch (ApiException<GetReplicationConfigurationError> ex)
 **OnSuccess**: <code>[ReplicationConfiguration](src/AmazonApplicationMigrationService/Models/ReplicationConfiguration.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[GetReplicationConfigurationError](src/AmazonApplicationMigrationService/Errors/GetReplicationConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReplicationConfiguration, GetReplicationConfigurationError&gt;&gt; GetReplicationConfigurationAsResult(GetReplicationConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5502,6 +7811,30 @@ catch (ApiException<RetryDataReplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Replication.RetryDataReplicationAsResult(new RetryDataReplicationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SourceServer
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5520,6 +7853,8 @@ catch (ApiException<RetryDataReplicationError> ex)
 **OnSuccess**: <code>[SourceServer](src/AmazonApplicationMigrationService/Models/SourceServer.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[RetryDataReplicationError](src/AmazonApplicationMigrationService/Errors/RetryDataReplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SourceServer, RetryDataReplicationError&gt;&gt; RetryDataReplicationAsResult(RetryDataReplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5569,6 +7904,31 @@ catch (ApiException<UpdateReplicationConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Replication.UpdateReplicationConfigurationAsResult(
+    new UpdateReplicationConfigurationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReplicationConfiguration
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5587,6 +7947,8 @@ catch (ApiException<UpdateReplicationConfigurationError> ex)
 **OnSuccess**: <code>[ReplicationConfiguration](src/AmazonApplicationMigrationService/Models/ReplicationConfiguration.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[UpdateReplicationConfigurationError](src/AmazonApplicationMigrationService/Errors/UpdateReplicationConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReplicationConfiguration, UpdateReplicationConfigurationError&gt;&gt; UpdateReplicationConfigurationAsResult(UpdateReplicationConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5636,6 +7998,31 @@ catch (ApiException<UpdateReplicationConfigurationTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Replication.UpdateReplicationConfigurationTemplateAsResult(
+    new UpdateReplicationConfigurationTemplateOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReplicationConfigurationTemplate
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5654,6 +8041,8 @@ catch (ApiException<UpdateReplicationConfigurationTemplateError> ex)
 **OnSuccess**: <code>[ReplicationConfigurationTemplate](src/AmazonApplicationMigrationService/Models/ReplicationConfigurationTemplate.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[UpdateReplicationConfigurationTemplateError](src/AmazonApplicationMigrationService/Errors/UpdateReplicationConfigurationTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReplicationConfigurationTemplate, UpdateReplicationConfigurationTemplateError&gt;&gt; UpdateReplicationConfigurationTemplateAsResult(UpdateReplicationConfigurationTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5706,6 +8095,30 @@ catch (ApiException<DeleteSourceServerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SourceServers.DeleteSourceServerAsResult(new DeleteSourceServerOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5724,6 +8137,8 @@ catch (ApiException<DeleteSourceServerError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[DeleteSourceServerError](src/AmazonApplicationMigrationService/Errors/DeleteSourceServerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteSourceServerError&gt;&gt; DeleteSourceServerAsResult(DeleteSourceServerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5772,6 +8187,30 @@ catch (ApiException<DescribeSourceServersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SourceServers.DescribeSourceServersAsResult(new DescribeSourceServersOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeSourceServersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5790,6 +8229,8 @@ catch (ApiException<DescribeSourceServersError> ex)
 **OnSuccess**: <code>[DescribeSourceServersResponse](src/AmazonApplicationMigrationService/Models/DescribeSourceServersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[DescribeSourceServersError](src/AmazonApplicationMigrationService/Errors/DescribeSourceServersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeSourceServersResponse, DescribeSourceServersError&gt;&gt; DescribeSourceServersAsResult(DescribeSourceServersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5838,6 +8279,30 @@ catch (ApiException<DisconnectFromServiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SourceServers.DisconnectFromServiceAsResult(new DisconnectFromServiceOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SourceServer
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5856,6 +8321,8 @@ catch (ApiException<DisconnectFromServiceError> ex)
 **OnSuccess**: <code>[SourceServer](src/AmazonApplicationMigrationService/Models/SourceServer.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[DisconnectFromServiceError](src/AmazonApplicationMigrationService/Errors/DisconnectFromServiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SourceServer, DisconnectFromServiceError&gt;&gt; DisconnectFromServiceAsResult(DisconnectFromServiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5904,6 +8371,30 @@ catch (ApiException<InitializeServiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SourceServers.InitializeServiceAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -5912,6 +8403,8 @@ catch (ApiException<InitializeServiceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[InitializeServiceError](src/AmazonApplicationMigrationService/Errors/InitializeServiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, InitializeServiceError&gt;&gt; InitializeServiceAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5960,6 +8453,30 @@ catch (ApiException<MarkAsArchivedError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SourceServers.MarkAsArchivedAsResult(new MarkAsArchivedOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SourceServer
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5978,6 +8495,8 @@ catch (ApiException<MarkAsArchivedError> ex)
 **OnSuccess**: <code>[SourceServer](src/AmazonApplicationMigrationService/Models/SourceServer.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[MarkAsArchivedError](src/AmazonApplicationMigrationService/Errors/MarkAsArchivedError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SourceServer, MarkAsArchivedError&gt;&gt; MarkAsArchivedAsResult(MarkAsArchivedOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6033,6 +8552,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6051,6 +8597,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonApplicationMigrationService/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonApplicationMigrationService/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6099,6 +8647,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6117,6 +8689,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonApplicationMigrationService/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6169,6 +8743,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6187,6 +8789,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonApplicationMigrationService/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6239,6 +8843,30 @@ catch (ApiException<DescribeVcenterClientsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VcenterClients.DescribeVcenterClientsAsResult(new DescribeVcenterClientsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeVcenterClientsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6257,6 +8885,8 @@ catch (ApiException<DescribeVcenterClientsError> ex)
 **OnSuccess**: <code>[DescribeVcenterClientsResponse](src/AmazonApplicationMigrationService/Models/DescribeVcenterClientsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[DescribeVcenterClientsError](src/AmazonApplicationMigrationService/Errors/DescribeVcenterClientsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeVcenterClientsResponse, DescribeVcenterClientsError&gt;&gt; DescribeVcenterClientsAsResult(DescribeVcenterClientsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6309,6 +8939,30 @@ catch (ApiException<AssociateApplicationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Waves.AssociateApplicationsAsResult(new AssociateApplicationsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6327,6 +8981,8 @@ catch (ApiException<AssociateApplicationsError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[AssociateApplicationsError](src/AmazonApplicationMigrationService/Errors/AssociateApplicationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, AssociateApplicationsError&gt;&gt; AssociateApplicationsAsResult(AssociateApplicationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6375,6 +9031,30 @@ catch (ApiException<CreateWaveError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Waves.CreateWaveAsResult(new CreateWaveOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Wave
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6393,6 +9073,8 @@ catch (ApiException<CreateWaveError> ex)
 **OnSuccess**: <code>[Wave](src/AmazonApplicationMigrationService/Models/Wave.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[CreateWaveError](src/AmazonApplicationMigrationService/Errors/CreateWaveError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Wave, CreateWaveError&gt;&gt; CreateWaveAsResult(CreateWaveOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6441,6 +9123,30 @@ catch (ApiException<DeleteWaveError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Waves.DeleteWaveAsResult(new DeleteWaveOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6459,6 +9165,8 @@ catch (ApiException<DeleteWaveError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[DeleteWaveError](src/AmazonApplicationMigrationService/Errors/DeleteWaveError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteWaveError&gt;&gt; DeleteWaveAsResult(DeleteWaveOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6507,6 +9215,30 @@ catch (ApiException<ListWavesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Waves.ListWavesAsResult(new ListWavesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListWavesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6525,6 +9257,8 @@ catch (ApiException<ListWavesError> ex)
 **OnSuccess**: <code>[ListWavesResponse](src/AmazonApplicationMigrationService/Models/ListWavesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[ListWavesError](src/AmazonApplicationMigrationService/Errors/ListWavesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListWavesResponse, ListWavesError&gt;&gt; ListWavesAsResult(ListWavesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6573,6 +9307,30 @@ catch (ApiException<UpdateWaveError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Waves.UpdateWaveAsResult(new UpdateWaveOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Wave
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetUninitializedAccountException(out var payload))
+    {
+        // TODO: Handle 'payload' of type UninitializedAccountException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6591,6 +9349,8 @@ catch (ApiException<UpdateWaveError> ex)
 **OnSuccess**: <code>[Wave](src/AmazonApplicationMigrationService/Models/Wave.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonApplicationMigrationService/Core/Exceptions/ApiException.cs)&lt;[UpdateWaveError](src/AmazonApplicationMigrationService/Errors/UpdateWaveError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Wave, UpdateWaveError&gt;&gt; UpdateWaveAsResult(UpdateWaveOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

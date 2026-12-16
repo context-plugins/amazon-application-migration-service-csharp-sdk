@@ -11,6 +11,7 @@ Accessor: `client.Launch` · Source: `src/AmazonApplicationMigrationService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateLaunchConfigurationTemplate(CreateLaunchConfigurationTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `LaunchConfigurationTemplate`
+- **Result**: `Task<ApiResult<LaunchConfigurationTemplate, CreateLaunchConfigurationTemplateError>> CreateLaunchConfigurationTemplateAsResult(CreateLaunchConfigurationTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateLaunchConfigurationTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.Launch` · Source: `src/AmazonApplicationMigrationService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteLaunchConfigurationTemplate(DeleteLaunchConfigurationTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteLaunchConfigurationTemplateError>> DeleteLaunchConfigurationTemplateAsResult(DeleteLaunchConfigurationTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteLaunchConfigurationTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Launch` · Source: `src/AmazonApplicationMigrationService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `DescribeLaunchConfigurationTemplates(DescribeLaunchConfigurationTemplatesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DescribeLaunchConfigurationTemplatesResponse`
+- **Result**: `Task<ApiResult<DescribeLaunchConfigurationTemplatesResponse, DescribeLaunchConfigurationTemplatesError>> DescribeLaunchConfigurationTemplatesAsResult(DescribeLaunchConfigurationTemplatesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeLaunchConfigurationTemplatesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.Launch` · Source: `src/AmazonApplicationMigrationService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetLaunchConfiguration(GetLaunchConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `LaunchConfiguration`
+- **Result**: `Task<ApiResult<LaunchConfiguration, GetLaunchConfigurationError>> GetLaunchConfigurationAsResult(GetLaunchConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLaunchConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -79,6 +83,7 @@ Accessor: `client.Launch` · Source: `src/AmazonApplicationMigrationService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateLaunchConfiguration(UpdateLaunchConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `LaunchConfiguration`
+- **Result**: `Task<ApiResult<LaunchConfiguration, UpdateLaunchConfigurationError>> UpdateLaunchConfigurationAsResult(UpdateLaunchConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateLaunchConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -97,6 +102,7 @@ Accessor: `client.Launch` · Source: `src/AmazonApplicationMigrationService/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateLaunchConfigurationTemplate(UpdateLaunchConfigurationTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `LaunchConfigurationTemplate`
+- **Result**: `Task<ApiResult<LaunchConfigurationTemplate, UpdateLaunchConfigurationTemplateError>> UpdateLaunchConfigurationTemplateAsResult(UpdateLaunchConfigurationTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateLaunchConfigurationTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

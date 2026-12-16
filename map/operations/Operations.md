@@ -11,6 +11,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ArchiveWave(ArchiveWaveOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `Wave`
+- **Result**: `Task<ApiResult<Wave, ArchiveWaveError>> ArchiveWaveAsResult(ArchiveWaveOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ArchiveWaveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ChangeServerLifeCycleState(ChangeServerLifeCycleStateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SourceServer`
+- **Result**: `Task<ApiResult<SourceServer, ChangeServerLifeCycleStateError>> ChangeServerLifeCycleStateAsResult(ChangeServerLifeCycleStateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ChangeServerLifeCycleStateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -48,6 +50,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateConnector(CreateConnectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `Connector`
+- **Result**: `Task<ApiResult<Connector, CreateConnectorError>> CreateConnectorAsResult(CreateConnectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateConnectorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -64,6 +67,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteConnector(DeleteConnectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteConnectorError>> DeleteConnectorAsResult(DeleteConnectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteConnectorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +84,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteJob(DeleteJobOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteJobError>> DeleteJobAsResult(DeleteJobOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -97,6 +102,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteVcenterClient(DeleteVcenterClientOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteVcenterClientError>> DeleteVcenterClientAsResult(DeleteVcenterClientOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteVcenterClientError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -113,6 +119,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `DisassociateApplications(DisassociateApplicationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DisassociateApplicationsError>> DisassociateApplicationsAsResult(DisassociateApplicationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateApplicationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -130,6 +137,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListConnectors(ListConnectorsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListConnectorsResponse`
+- **Result**: `Task<ApiResult<ListConnectorsResponse, ListConnectorsError>> ListConnectorsAsResult(ListConnectorsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListConnectorsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -146,6 +154,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListExports(ListExportsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListExportsResponse`
+- **Result**: `Task<ApiResult<ListExportsResponse, ListExportsError>> ListExportsAsResult(ListExportsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListExportsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -162,6 +171,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListImportErrors(ListImportErrorsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListImportErrorsResponse`
+- **Result**: `Task<ApiResult<ListImportErrorsResponse, ListImportErrorsError>> ListImportErrorsAsResult(ListImportErrorsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListImportErrorsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -178,6 +188,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListImports(ListImportsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListImportsResponse`
+- **Result**: `Task<ApiResult<ListImportsResponse, ListImportsError>> ListImportsAsResult(ListImportsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListImportsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -194,6 +205,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListManagedAccounts(ListManagedAccountsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListManagedAccountsResponse`
+- **Result**: `Task<ApiResult<ListManagedAccountsResponse, ListManagedAccountsError>> ListManagedAccountsAsResult(ListManagedAccountsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListManagedAccountsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -210,6 +222,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `PauseReplication(PauseReplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SourceServer`
+- **Result**: `Task<ApiResult<SourceServer, PauseReplicationError>> PauseReplicationAsResult(PauseReplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PauseReplicationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -229,6 +242,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `PutSourceServerAction(PutSourceServerActionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SourceServerActionDocument`
+- **Result**: `Task<ApiResult<SourceServerActionDocument, PutSourceServerActionError>> PutSourceServerActionAsResult(PutSourceServerActionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutSourceServerActionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -247,6 +261,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `PutTemplateAction(PutTemplateActionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `TemplateActionDocument`
+- **Result**: `Task<ApiResult<TemplateActionDocument, PutTemplateActionError>> PutTemplateActionAsResult(PutTemplateActionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutTemplateActionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -265,6 +280,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `RemoveSourceServerAction(RemoveSourceServerActionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, RemoveSourceServerActionError>> RemoveSourceServerActionAsResult(RemoveSourceServerActionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RemoveSourceServerActionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -281,6 +297,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `RemoveTemplateAction(RemoveTemplateActionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, RemoveTemplateActionError>> RemoveTemplateActionAsResult(RemoveTemplateActionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RemoveTemplateActionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -297,6 +314,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `ResumeReplication(ResumeReplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SourceServer`
+- **Result**: `Task<ApiResult<SourceServer, ResumeReplicationError>> ResumeReplicationAsResult(ResumeReplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ResumeReplicationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -316,6 +334,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartExport(StartExportOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartExportResponse`
+- **Result**: `Task<ApiResult<StartExportResponse, StartExportError>> StartExportAsResult(StartExportOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartExportError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -333,6 +352,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartImport(StartImportOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartImportResponse`
+- **Result**: `Task<ApiResult<StartImportResponse, StartImportError>> StartImportAsResult(StartImportOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartImportError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -352,6 +372,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartReplication(StartReplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SourceServer`
+- **Result**: `Task<ApiResult<SourceServer, StartReplicationError>> StartReplicationAsResult(StartReplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartReplicationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -371,6 +392,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `StopReplication(StopReplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SourceServer`
+- **Result**: `Task<ApiResult<SourceServer, StopReplicationError>> StopReplicationAsResult(StopReplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopReplicationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -390,6 +412,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `UnarchiveWave(UnarchiveWaveOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `Wave`
+- **Result**: `Task<ApiResult<Wave, UnarchiveWaveError>> UnarchiveWaveAsResult(UnarchiveWaveOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UnarchiveWaveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -408,6 +431,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateConnector(UpdateConnectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `Connector`
+- **Result**: `Task<ApiResult<Connector, UpdateConnectorError>> UpdateConnectorAsResult(UpdateConnectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateConnectorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -425,6 +449,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateSourceServer(UpdateSourceServerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SourceServer`
+- **Result**: `Task<ApiResult<SourceServer, UpdateSourceServerError>> UpdateSourceServerAsResult(UpdateSourceServerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateSourceServerError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -443,6 +468,7 @@ Accessor: `client.Operations` · Source: `src/AmazonApplicationMigrationService/
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateSourceServerReplicationType(UpdateSourceServerReplicationTypeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SourceServer`
+- **Result**: `Task<ApiResult<SourceServer, UpdateSourceServerReplicationTypeError>> UpdateSourceServerReplicationTypeAsResult(UpdateSourceServerReplicationTypeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateSourceServerReplicationTypeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

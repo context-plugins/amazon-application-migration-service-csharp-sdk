@@ -11,6 +11,7 @@ Accessor: `client.LifecycleHooks` · Source: `src/AmazonApplicationMigrationServ
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListSourceServerActions(ListSourceServerActionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListSourceServerActionsResponse`
+- **Result**: `Task<ApiResult<ListSourceServerActionsResponse, ListSourceServerActionsError>> ListSourceServerActionsAsResult(ListSourceServerActionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSourceServerActionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.LifecycleHooks` · Source: `src/AmazonApplicationMigrationServ
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListTemplateActions(ListTemplateActionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListTemplateActionsResponse`
+- **Result**: `Task<ApiResult<ListTemplateActionsResponse, ListTemplateActionsError>> ListTemplateActionsAsResult(ListTemplateActionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTemplateActionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

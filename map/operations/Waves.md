@@ -11,6 +11,7 @@ Accessor: `client.Waves` · Source: `src/AmazonApplicationMigrationService/Api/W
 - **Auth**: `options.Sigv4`
 - **Signature**: `AssociateApplications(AssociateApplicationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, AssociateApplicationsError>> AssociateApplicationsAsResult(AssociateApplicationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateApplicationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Waves` · Source: `src/AmazonApplicationMigrationService/Api/W
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateWave(CreateWaveOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `Wave`
+- **Result**: `Task<ApiResult<Wave, CreateWaveError>> CreateWaveAsResult(CreateWaveOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateWaveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.Waves` · Source: `src/AmazonApplicationMigrationService/Api/W
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteWave(DeleteWaveOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteWaveError>> DeleteWaveAsResult(DeleteWaveOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteWaveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -64,6 +67,7 @@ Accessor: `client.Waves` · Source: `src/AmazonApplicationMigrationService/Api/W
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListWaves(ListWavesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListWavesResponse`
+- **Result**: `Task<ApiResult<ListWavesResponse, ListWavesError>> ListWavesAsResult(ListWavesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListWavesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +84,7 @@ Accessor: `client.Waves` · Source: `src/AmazonApplicationMigrationService/Api/W
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateWave(UpdateWaveOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `Wave`
+- **Result**: `Task<ApiResult<Wave, UpdateWaveError>> UpdateWaveAsResult(UpdateWaveOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateWaveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

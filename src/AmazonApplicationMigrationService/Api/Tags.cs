@@ -54,6 +54,32 @@ public sealed class Tags
             cancellationToken);
 
     /// <summary>
+    /// List Tags For Resource
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListTagsForResourceResponse"/> of <see cref="ListTagsForResourceError"/> instance.</returns>
+    /// <remarks>
+    /// List all tags for your Application Migration Service resources.
+    /// </remarks>
+    public Task<ApiResult<ListTagsForResourceResponse, ListTagsForResourceError>> ListTagsForResourceAsResult(ListTagsForResourceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/tags/{resourceArn}"),
+            [new TemplateParam("resourceArn", request.ResourceArn)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListTagsForResourceResponse>(),
+            ListTagsForResourceError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Tag Resource
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -81,6 +107,32 @@ public sealed class Tags
             cancellationToken);
 
     /// <summary>
+    /// Tag Resource
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="string"/> of <see cref="TagResourceError"/> instance.</returns>
+    /// <remarks>
+    /// Adds or overwrites only the specified tags for the specified Application Migration Service resource or resources. When you specify an existing tag key, the value is overwritten with the new value. Each resource can have a maximum of 50 tags. Each tag consists of a key and optional value.
+    /// </remarks>
+    public Task<ApiResult<string, TagResourceError>> TagResourceAsResult(TagResourceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/tags/{resourceArn}"),
+            [new TemplateParam("resourceArn", request.ResourceArn)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<string>(),
+            TagResourceError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Untag Resource
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -95,6 +147,32 @@ public sealed class Tags
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/tags/{resourceArn}"),
+            [new TemplateParam("resourceArn", request.ResourceArn)],
+            [new Param("tagKeys", request.TagKeys)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<string>(),
+            UntagResourceError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Untag Resource
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="string"/> of <see cref="UntagResourceError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes the specified set of tags from the specified set of Application Migration Service resources.
+    /// </remarks>
+    public Task<ApiResult<string, UntagResourceError>> UntagResourceAsResult(UntagResourceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/tags/{resourceArn}"),
             [new TemplateParam("resourceArn", request.ResourceArn)],
             [new Param("tagKeys", request.TagKeys)],

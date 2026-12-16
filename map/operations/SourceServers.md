@@ -11,6 +11,7 @@ Accessor: `client.SourceServers` · Source: `src/AmazonApplicationMigrationServi
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteSourceServer(DeleteSourceServerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteSourceServerError>> DeleteSourceServerAsResult(DeleteSourceServerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteSourceServerError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.SourceServers` · Source: `src/AmazonApplicationMigrationServi
 - **Auth**: `options.Sigv4`
 - **Signature**: `DescribeSourceServers(DescribeSourceServersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DescribeSourceServersResponse`
+- **Result**: `Task<ApiResult<DescribeSourceServersResponse, DescribeSourceServersError>> DescribeSourceServersAsResult(DescribeSourceServersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeSourceServersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -44,6 +46,7 @@ Accessor: `client.SourceServers` · Source: `src/AmazonApplicationMigrationServi
 - **Auth**: `options.Sigv4`
 - **Signature**: `DisconnectFromService(DisconnectFromServiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SourceServer`
+- **Result**: `Task<ApiResult<SourceServer, DisconnectFromServiceError>> DisconnectFromServiceAsResult(DisconnectFromServiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisconnectFromServiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.SourceServers` · Source: `src/AmazonApplicationMigrationServi
 - **Auth**: `options.Sigv4`
 - **Signature**: `InitializeService(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, InitializeServiceError>> InitializeServiceAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<InitializeServiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -76,6 +80,7 @@ Accessor: `client.SourceServers` · Source: `src/AmazonApplicationMigrationServi
 - **Auth**: `options.Sigv4`
 - **Signature**: `MarkAsArchived(MarkAsArchivedOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SourceServer`
+- **Result**: `Task<ApiResult<SourceServer, MarkAsArchivedError>> MarkAsArchivedAsResult(MarkAsArchivedOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MarkAsArchivedError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

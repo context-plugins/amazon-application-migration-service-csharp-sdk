@@ -11,6 +11,7 @@ Accessor: `client.Replication` · Source: `src/AmazonApplicationMigrationService
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateReplicationConfigurationTemplate(CreateReplicationConfigurationTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ReplicationConfigurationTemplate`
+- **Result**: `Task<ApiResult<ReplicationConfigurationTemplate, CreateReplicationConfigurationTemplateError>> CreateReplicationConfigurationTemplateAsResult(CreateReplicationConfigurationTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateReplicationConfigurationTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.Replication` · Source: `src/AmazonApplicationMigrationService
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteReplicationConfigurationTemplate(DeleteReplicationConfigurationTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteReplicationConfigurationTemplateError>> DeleteReplicationConfigurationTemplateAsResult(DeleteReplicationConfigurationTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteReplicationConfigurationTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Replication` · Source: `src/AmazonApplicationMigrationService
 - **Auth**: `options.Sigv4`
 - **Signature**: `DescribeReplicationConfigurationTemplates(DescribeReplicationConfigurationTemplatesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DescribeReplicationConfigurationTemplatesResponse`
+- **Result**: `Task<ApiResult<DescribeReplicationConfigurationTemplatesResponse, DescribeReplicationConfigurationTemplatesError>> DescribeReplicationConfigurationTemplatesAsResult(DescribeReplicationConfigurationTemplatesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeReplicationConfigurationTemplatesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.Replication` · Source: `src/AmazonApplicationMigrationService
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetReplicationConfiguration(GetReplicationConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ReplicationConfiguration`
+- **Result**: `Task<ApiResult<ReplicationConfiguration, GetReplicationConfigurationError>> GetReplicationConfigurationAsResult(GetReplicationConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetReplicationConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -79,6 +83,7 @@ Accessor: `client.Replication` · Source: `src/AmazonApplicationMigrationService
 - **Auth**: `options.Sigv4`
 - **Signature**: `RetryDataReplication(RetryDataReplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SourceServer`
+- **Result**: `Task<ApiResult<SourceServer, RetryDataReplicationError>> RetryDataReplicationAsResult(RetryDataReplicationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RetryDataReplicationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -96,6 +101,7 @@ Accessor: `client.Replication` · Source: `src/AmazonApplicationMigrationService
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateReplicationConfiguration(UpdateReplicationConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ReplicationConfiguration`
+- **Result**: `Task<ApiResult<ReplicationConfiguration, UpdateReplicationConfigurationError>> UpdateReplicationConfigurationAsResult(UpdateReplicationConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateReplicationConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -115,6 +121,7 @@ Accessor: `client.Replication` · Source: `src/AmazonApplicationMigrationService
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateReplicationConfigurationTemplate(UpdateReplicationConfigurationTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ReplicationConfigurationTemplate`
+- **Result**: `Task<ApiResult<ReplicationConfigurationTemplate, UpdateReplicationConfigurationTemplateError>> UpdateReplicationConfigurationTemplateAsResult(UpdateReplicationConfigurationTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateReplicationConfigurationTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

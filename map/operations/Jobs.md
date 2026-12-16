@@ -11,6 +11,7 @@ Accessor: `client.Jobs` · Source: `src/AmazonApplicationMigrationService/Api/Jo
 - **Auth**: `options.Sigv4`
 - **Signature**: `DescribeJobLogItems(DescribeJobLogItemsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DescribeJobLogItemsResponse`
+- **Result**: `Task<ApiResult<DescribeJobLogItemsResponse, DescribeJobLogItemsError>> DescribeJobLogItemsAsResult(DescribeJobLogItemsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeJobLogItemsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.Jobs` · Source: `src/AmazonApplicationMigrationService/Api/Jo
 - **Auth**: `options.Sigv4`
 - **Signature**: `DescribeJobs(DescribeJobsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DescribeJobsResponse`
+- **Result**: `Task<ApiResult<DescribeJobsResponse, DescribeJobsError>> DescribeJobsAsResult(DescribeJobsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeJobsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -43,6 +45,7 @@ Accessor: `client.Jobs` · Source: `src/AmazonApplicationMigrationService/Api/Jo
 - **Auth**: `options.Sigv4`
 - **Signature**: `FinalizeCutover(FinalizeCutoverOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SourceServer`
+- **Result**: `Task<ApiResult<SourceServer, FinalizeCutoverError>> FinalizeCutoverAsResult(FinalizeCutoverOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<FinalizeCutoverError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.Jobs` · Source: `src/AmazonApplicationMigrationService/Api/Jo
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartCutover(StartCutoverOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartCutoverResponse`
+- **Result**: `Task<ApiResult<StartCutoverResponse, StartCutoverError>> StartCutoverAsResult(StartCutoverOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartCutoverError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -78,6 +82,7 @@ Accessor: `client.Jobs` · Source: `src/AmazonApplicationMigrationService/Api/Jo
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartTest(StartTestOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartTestResponse`
+- **Result**: `Task<ApiResult<StartTestResponse, StartTestError>> StartTestAsResult(StartTestOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartTestError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -95,6 +100,7 @@ Accessor: `client.Jobs` · Source: `src/AmazonApplicationMigrationService/Api/Jo
 - **Auth**: `options.Sigv4`
 - **Signature**: `TerminateTargetInstances(TerminateTargetInstancesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `TerminateTargetInstancesResponse`
+- **Result**: `Task<ApiResult<TerminateTargetInstancesResponse, TerminateTargetInstancesError>> TerminateTargetInstancesAsResult(TerminateTargetInstancesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TerminateTargetInstancesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

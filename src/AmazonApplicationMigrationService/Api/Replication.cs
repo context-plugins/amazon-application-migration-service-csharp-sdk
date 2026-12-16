@@ -56,6 +56,32 @@ public sealed class Replication
             cancellationToken);
 
     /// <summary>
+    /// Create Replication Configuration Template
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ReplicationConfigurationTemplate"/> of <see cref="CreateReplicationConfigurationTemplateError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a new ReplicationConfigurationTemplate.
+    /// </remarks>
+    public Task<ApiResult<ReplicationConfigurationTemplate, CreateReplicationConfigurationTemplateError>> CreateReplicationConfigurationTemplateAsResult(CreateReplicationConfigurationTemplateOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/CreateReplicationConfigurationTemplate"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ReplicationConfigurationTemplate>(),
+            CreateReplicationConfigurationTemplateError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Replication Configuration Template
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +96,32 @@ public sealed class Replication
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/DeleteReplicationConfigurationTemplate"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            DeleteReplicationConfigurationTemplateError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Replication Configuration Template
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="DeleteReplicationConfigurationTemplateError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a single Replication Configuration Template by ID
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteReplicationConfigurationTemplateError>> DeleteReplicationConfigurationTemplateAsResult(DeleteReplicationConfigurationTemplateOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/DeleteReplicationConfigurationTemplate"),
             [],
             [],
@@ -110,6 +162,32 @@ public sealed class Replication
             cancellationToken);
 
     /// <summary>
+    /// Describe Replication Configuration Templates
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DescribeReplicationConfigurationTemplatesResponse"/> of <see cref="DescribeReplicationConfigurationTemplatesError"/> instance.</returns>
+    /// <remarks>
+    /// Lists all ReplicationConfigurationTemplates, filtered by replication configuration template IDs.
+    /// </remarks>
+    public Task<ApiResult<DescribeReplicationConfigurationTemplatesResponse, DescribeReplicationConfigurationTemplatesError>> DescribeReplicationConfigurationTemplatesAsResult(DescribeReplicationConfigurationTemplatesOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/DescribeReplicationConfigurationTemplates"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<DescribeReplicationConfigurationTemplatesResponse>(),
+            DescribeReplicationConfigurationTemplatesError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Replication Configuration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -124,6 +202,32 @@ public sealed class Replication
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/GetReplicationConfiguration"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ReplicationConfiguration>(),
+            GetReplicationConfigurationError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Replication Configuration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ReplicationConfiguration"/> of <see cref="GetReplicationConfigurationError"/> instance.</returns>
+    /// <remarks>
+    /// Lists all ReplicationConfigurations, filtered by Source Server ID.
+    /// </remarks>
+    public Task<ApiResult<ReplicationConfiguration, GetReplicationConfigurationError>> GetReplicationConfigurationAsResult(GetReplicationConfigurationOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/GetReplicationConfiguration"),
             [],
             [],
@@ -164,6 +268,32 @@ public sealed class Replication
             cancellationToken);
 
     /// <summary>
+    /// Retry Data Replication
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="SourceServer"/> of <see cref="RetryDataReplicationError"/> instance.</returns>
+    /// <remarks>
+    /// Causes the data replication initiation sequence to begin immediately upon next Handshake for specified SourceServer IDs, regardless of when the previous initiation started. This command will not work if the SourceServer is not stalled or is in a DISCONNECTED or STOPPED state.
+    /// </remarks>
+    public Task<ApiResult<SourceServer, RetryDataReplicationError>> RetryDataReplicationAsResult(RetryDataReplicationOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/RetryDataReplication"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<SourceServer>(),
+            RetryDataReplicationError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Replication Configuration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -191,6 +321,32 @@ public sealed class Replication
             cancellationToken);
 
     /// <summary>
+    /// Update Replication Configuration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ReplicationConfiguration"/> of <see cref="UpdateReplicationConfigurationError"/> instance.</returns>
+    /// <remarks>
+    /// Allows you to update multiple ReplicationConfigurations by Source Server ID.
+    /// </remarks>
+    public Task<ApiResult<ReplicationConfiguration, UpdateReplicationConfigurationError>> UpdateReplicationConfigurationAsResult(UpdateReplicationConfigurationOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/UpdateReplicationConfiguration"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ReplicationConfiguration>(),
+            UpdateReplicationConfigurationError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Replication Configuration Template
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -205,6 +361,32 @@ public sealed class Replication
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/UpdateReplicationConfigurationTemplate"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ReplicationConfigurationTemplate>(),
+            UpdateReplicationConfigurationTemplateError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Replication Configuration Template
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ReplicationConfigurationTemplate"/> of <see cref="UpdateReplicationConfigurationTemplateError"/> instance.</returns>
+    /// <remarks>
+    /// Updates a ReplicationConfigurationTemplate by ID.
+    /// </remarks>
+    public Task<ApiResult<ReplicationConfigurationTemplate, UpdateReplicationConfigurationTemplateError>> UpdateReplicationConfigurationTemplateAsResult(UpdateReplicationConfigurationTemplateOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/UpdateReplicationConfigurationTemplate"),
             [],
             [],

@@ -11,6 +11,7 @@ Accessor: `client.Exports` · Source: `src/AmazonApplicationMigrationService/Api
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListExportErrors(ListExportErrorsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListExportErrorsResponse`
+- **Result**: `Task<ApiResult<ListExportErrorsResponse, ListExportErrorsError>> ListExportErrorsAsResult(ListExportErrorsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListExportErrorsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetUninitializedAccountException([NotNullWhen(true)] out UninitializedAccountException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
